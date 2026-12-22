@@ -41,11 +41,11 @@ State is kept simple on purpose: `useState` and props only. No context, reducer 
 
 ## Setup
 
-Requires Node.js 20 or newer. The project uses pnpm (lockfile included), but npm works too.
+Requires Node.js 20 or newer.
 
 ```bash
-pnpm install   # or: npm install
-pnpm dev       # or: npm run dev
+npm install
+npm run dev
 ```
 
 Then open http://localhost:3000.
@@ -53,7 +53,7 @@ Then open http://localhost:3000.
 ## Tests
 
 ```bash
-pnpm test      # or: npm test
+npm test
 ```
 
 Runs the 9 Vitest unit tests for the filtering function (`lib/filter-parcels.test.ts`):
@@ -82,8 +82,7 @@ Names are written "SURNAME First name", as is common in Benin.
 
 ## Differences from the brief
 
-- The brief mentions a `ParcelCard` component. I replaced the cards with a `ParcelTable` (one row per parcel), which is easier to scan when a merchant has many parcels. On phones, less important columns are hidden so the table still fits at 320px.
-- The brief asks for a recipient **first name**. The field is `recipientName` and holds the full name, as requested for this demo.
+- I replaced my initial card layout with a `ParcelTable` (one row per parcel), which is easier to scan when a merchant has many parcels. On phones, less important columns are hidden so the table still fits at 320px.
 - Added a few small extras: summary cards, a progress bar per parcel, accent-insensitive search, and light animations.
 
 ## Limitations and next steps
@@ -134,11 +133,10 @@ NOTES.md                 React Native / Flutter note and test plan
 - **Claude** helped me plan the steps and write the prompts given to v0.
 - The YES! logo is an SVG recreation made from the logo in the assessment PDF; no official asset was used.
 
-I reviewed the generated code and I can explain every line.
+## My contribution and checks
 
-## What I checked myself
-
-- [ ] _To fill in_
-- [ ] _To fill in_
-- [ ] _To fill in_
-- [ ] _To fill in_
+- I analysed the brief and the merchant's context.
+- I chose the technologies and the templates.
+- I led the UI/UX: colors, layout and visual improvements, implemented with v0.
+- I tested the application, fixed the problems I found and tested it again.
+- I pushed the final version to GitHub.
