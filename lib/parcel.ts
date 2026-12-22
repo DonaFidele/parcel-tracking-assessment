@@ -5,11 +5,14 @@ export type StatusFilterValue = ParcelStatus | 'all'
 
 export type Parcel = {
   trackingNumber: string
-  recipientFirstName: string
+  recipientName: string // "SURNAME First name", as written in Benin
   destinationCity: string
   status: ParcelStatus
   lastUpdate: string // ISO date, e.g. "2026-12-18"
 }
+
+// The order a parcel goes through, used by the progress bar.
+export const STATUS_ORDER: ParcelStatus[] = ['pending', 'in_transit', 'delivered']
 
 export const STATUS_LABELS: Record<ParcelStatus, string> = {
   pending: 'Pending',

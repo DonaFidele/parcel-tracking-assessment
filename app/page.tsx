@@ -1,21 +1,29 @@
-import { Package } from 'lucide-react'
+import { AppSidebar } from '@/components/app-sidebar'
+import { LogoTile } from '@/components/logo-tile'
 import { ParcelTracker } from '@/components/parcel-tracker'
 import { parcels } from '@/data/parcels'
 
 export default function Page() {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col gap-6 px-4 py-8 md:px-8 md:py-12">
-      <header className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-md bg-primary text-primary-foreground">
-          <Package className="size-5" aria-hidden="true" />
-        </span>
-        <div className="flex flex-col">
-          <h1 className="text-balance text-2xl font-semibold tracking-tight">Parcel tracking</h1>
-          <p className="text-sm text-muted-foreground">Follow the parcels you have shipped.</p>
-        </div>
-      </header>
+    <div className="flex min-h-dvh bg-shell">
+      <AppSidebar parcelCount={parcels.length} />
 
-      <ParcelTracker parcels={parcels} />
-    </main>
+      {/* On larger screens the content sits in an inset panel next to the sidebar. */}
+      <div className="flex min-w-0 flex-1 flex-col md:py-2 md:pr-2">
+        <div className="flex flex-1 flex-col bg-background md:rounded-xl md:border md:border-border">
+          <header className="flex items-center justify-between gap-4 border-b border-border px-4 py-3 md:px-6">
+            <div className="flex items-center gap-3">
+              <LogoTile className="md:hidden" />
+              <h1 className="text-base font-semibold">Parcel tracking</h1>
+            </div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal">YES! / Yobante Express</p>
+          </header>
+
+          <main className="flex flex-1 flex-col p-4 md:p-6">
+            <ParcelTracker parcels={parcels} />
+          </main>
+        </div>
+      </div>
+    </div>
   )
 }

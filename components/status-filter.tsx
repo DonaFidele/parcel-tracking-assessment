@@ -3,6 +3,8 @@ import type { StatusFilterValue } from '@/lib/parcel'
 type StatusFilterProps = {
   value: StatusFilterValue
   onChange: (value: StatusFilterValue) => void
+  // How many parcels have each status, shown next to each option.
+  counts: Record<StatusFilterValue, number>
 }
 
 const OPTIONS: { value: StatusFilterValue; label: string }[] = [
@@ -12,17 +14,17 @@ const OPTIONS: { value: StatusFilterValue; label: string }[] = [
   { value: 'delivered', label: 'Delivered' },
 ]
 
-// Native radio buttons give us keyboard support for free:
-// Tab moves into the group, arrow keys move between options.
-export function StatusFilter({ value, onChange }: StatusFilterProps) {
+// Looks like tabs, but uses native radio buttons: Tab moves into the group,
+// arrow keys move between options, and screen readers announce "radio, 1 of 4".
+export function StatusFilter({ value, onChange, counts }: StatusFilterProps) {
   return (
-    <fieldset className="flex flex-col gap-2">
-      <legend className="mb-2 text-sm font-medium">Status</legend>
-      <div className="flex flex-wrap gap-2">
+    <fieldset>
+      <legend className="sr-only">Filter by status</legend>
+      <div className="flex flex-wrap gap-1 rounded-lg bg-muted p-1">
         {OPTIONS.map((option) => (
           <label
             key={option.value}
-            className="cursor-pointer rounded-full border border-input bg-card px-4 py-2 text-sm font-medium transition-colors hover:bg-muted has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-primary-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-background"
+            className="group flex cursor-pointer items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground has-[:checked]:bg-background has-[:checked]:text-foreground has-[:checked]:shadow-sm has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring"
           >
             <input
               type="radio"
@@ -33,6 +35,9 @@ export function StatusFilter({ value, onChange }: StatusFilterProps) {
               className="sr-only"
             />
             {option.label}
+            <span className="rounded-full bg-border px-1.5 text-xs font-semibold tabular-nums text-foreground group-has-[:checked]:bg-foreground group-has-[:checked]:text-background">
+              {counts[option.value]}
+            </span>
           </label>
         ))}
       </div>

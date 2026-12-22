@@ -5,8 +5,16 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback', ui-monospace, monospace;
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+  --color-navy: var(--navy);
+  --color-shell: var(--shell);
+  --color-teal: var(--teal);
+  --color-mustard: var(--mustard);
+  --color-burgundy: var(--burgundy);
+  --color-status-pending: var(--status-pending);
+  --color-status-transit: var(--status-transit);
+  --color-status-delivered: var(--status-delivered);
   --color-success: var(--success);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -32,29 +40,49 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* One light theme: cool off-white, navy ink, postal blue, green for "delivered". */
+/*
+  YES! / Yobante Express palette, taken from the four quarters of the logo:
+  navy (ink + primary), teal (labels, focus ring), mustard and burgundy (logo only).
+*/
 :root {
-  color-scheme: light;
-  --background: oklch(0.972 0.006 240);
-  --foreground: oklch(0.24 0.035 255);
-  --card: oklch(0.995 0.002 240);
-  --card-foreground: oklch(0.24 0.035 255);
-  --popover: oklch(0.995 0.002 240);
-  --popover-foreground: oklch(0.24 0.035 255);
-  --primary: oklch(0.46 0.14 258);
-  --primary-foreground: oklch(0.985 0.003 240);
-  --secondary: oklch(0.93 0.012 240);
-  --secondary-foreground: oklch(0.24 0.035 255);
-  --muted: oklch(0.93 0.012 240);
-  --muted-foreground: oklch(0.46 0.03 255);
-  --accent: oklch(0.93 0.012 240);
-  --accent-foreground: oklch(0.24 0.035 255);
-  --success: oklch(0.47 0.12 155);
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.88 0.015 240);
-  --input: oklch(0.8 0.02 245);
-  --ring: oklch(0.46 0.14 258);
-  --radius: 0.625rem;
+  color-scheme: dark;
+  --navy: #12313d;
+  /* Teal, mustard and burgundy are slightly lighter than in print so they stay readable on the dark background. */
+  --teal: #5fa3b4;
+  --mustard: #e1b04a;
+  --burgundy: #c27c7c;
+
+  /*
+    Parcel status colors follow the traffic-light convention so a status is understood
+    before reading it: red = waiting (pending), amber = moving (in transit), green = done (delivered).
+    They are only used for statuses; the label and icon always repeat the meaning.
+  */
+  --status-pending: #ef6461;
+  --status-transit: #f0a63c;
+  --status-delivered: #4cc38a;
+
+  /* "shell" is the darkest layer, behind the sidebar and the inset content panel. */
+  --shell: #071419;
+  --background: #0c1c22;
+  --foreground: #e9f1f3;
+  --card: #10242b;
+  --card-foreground: var(--foreground);
+  --popover: #10242b;
+  --popover-foreground: var(--foreground);
+  --primary: #e9f1f3;
+  --primary-foreground: #071419;
+  --secondary: #173039;
+  --secondary-foreground: var(--foreground);
+  --muted: #173039;
+  --muted-foreground: #8ea6ae;
+  --accent: #173039;
+  --accent-foreground: var(--foreground);
+  --success: var(--teal);
+  --destructive: var(--burgundy);
+  --border: #1f3a44;
+  --input: #2a4a55;
+  --ring: var(--teal);
+  --radius: 0.75rem;
 }
 
 @layer base {
@@ -63,5 +91,98 @@
   }
   body {
     @apply bg-background text-foreground font-sans;
+  }
+}
+
+/*
+  Animations: plain CSS keyframes, no library.
+  "both" keeps the element hidden during its delay, then keeps the final state.
+*/
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logo-piece-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fill-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes drive {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+.animate-rise-in {
+  animation: rise-in 500ms ease-out both;
+}
+
+.animate-logo-piece {
+  animation: logo-piece-in 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  /* SVG shapes scale from their own center instead of the SVG's top-left corner. */
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-fill-bar {
+  animation: fill-bar 600ms ease-out both;
+  transform-origin: left;
+}
+
+.animate-drive {
+  animation: drive 1.2s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 600ms ease-in-out 300ms both;
+}
+
+/* Respect users who asked their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in,
+  .animate-logo-piece,
+  .animate-fill-bar,
+  .animate-drive,
+  .animate-wiggle {
+    animation: none;
   }
 }

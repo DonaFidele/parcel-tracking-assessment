@@ -7,8 +7,9 @@ type SearchBarProps = {
 
 export function SearchBar({ value, onChange }: SearchBarProps) {
   return (
-    <div className="flex flex-col gap-2">
-      <label htmlFor="parcel-search" className="text-sm font-medium">
+    <div className="w-full md:w-72">
+      {/* Label and hint are hidden visually but still read by screen readers. */}
+      <label htmlFor="parcel-search" className="sr-only">
         Search parcels
       </label>
       <div className="relative">
@@ -21,12 +22,12 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
           type="search"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          placeholder="Tracking number, recipient or city"
+          placeholder="Tracking no., recipient or city"
           aria-describedby="parcel-search-hint"
-          className="h-11 w-full rounded-md border border-input bg-card pl-9 pr-3 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="h-10 w-full rounded-md border border-input bg-card pl-9 pr-3 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
         />
       </div>
-      <p id="parcel-search-hint" className="text-sm text-muted-foreground">
+      <p id="parcel-search-hint" className="sr-only">
         Not case-sensitive. Extra spaces are ignored.
       </p>
     </div>

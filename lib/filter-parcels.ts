@@ -1,9 +1,14 @@
 import type { Parcel, StatusFilterValue } from './parcel'
 
-// Trims the text, collapses repeated spaces and lowercases it,
-// so "  porto   NOVO " and "porto novo" are compared the same way.
+// Trims the text, collapses repeated spaces, lowercases it and removes accents,
+// so "  porto   NOVO " matches "porto novo" and "precieux" matches "Précieux".
 export function normalizeText(text: string): string {
-  return text.trim().replace(/\s+/g, ' ').toLowerCase()
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
 }
 
 // Pure function: same inputs always give the same output, nothing is modified.
@@ -20,7 +25,7 @@ export function filterParcels(
     const matchesSearch =
       search === '' ||
       normalizeText(parcel.trackingNumber).includes(search) ||
-      normalizeText(parcel.recipientFirstName).includes(search) ||
+      normalizeText(parcel.recipientName).includes(search) ||
       normalizeText(parcel.destinationCity).includes(search)
 
     return matchesStatus && matchesSearch

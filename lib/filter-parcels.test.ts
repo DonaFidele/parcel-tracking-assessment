@@ -9,12 +9,17 @@ describe('filterParcels', () => {
 
   it('finds a parcel by tracking number', () => {
     const result = filterParcels(parcels, 'PK-2026-0387', 'all')
-    expect(result.map((parcel) => parcel.recipientFirstName)).toEqual(['Koffi'])
+    expect(result.map((parcel) => parcel.recipientName)).toEqual(['GNANCADJA Précieux'])
   })
 
   it('ignores letter case and extra spaces', () => {
-    const result = filterParcels(parcels, '   aMiNa  ', 'all')
+    const result = filterParcels(parcels, '   kLeKlE    dOnA  ', 'all')
     expect(result.map((parcel) => parcel.trackingNumber)).toEqual(['PK-2026-0412'])
+  })
+
+  it('ignores accents', () => {
+    const result = filterParcels(parcels, 'precieux', 'all')
+    expect(result.map((parcel) => parcel.trackingNumber)).toEqual(['PK-2026-0387'])
   })
 
   it('finds a parcel by destination city', () => {
@@ -28,9 +33,9 @@ describe('filterParcels', () => {
   })
 
   it('combines search and status filter', () => {
-    // "Sarah" exists, but her parcel is delivered, not pending.
-    expect(filterParcels(parcels, 'sarah', 'pending')).toEqual([])
-    expect(filterParcels(parcels, 'sarah', 'delivered')).toHaveLength(1)
+    // "Romaric" exists, but his parcel is delivered, not pending.
+    expect(filterParcels(parcels, 'romaric', 'pending')).toEqual([])
+    expect(filterParcels(parcels, 'romaric', 'delivered')).toHaveLength(1)
   })
 
   it('returns an empty list when nothing matches', () => {
@@ -39,7 +44,7 @@ describe('filterParcels', () => {
 
   it('does not modify the original list', () => {
     const copy = [...parcels]
-    filterParcels(parcels, 'koffi', 'in_transit')
+    filterParcels(parcels, 'gnancadja', 'in_transit')
     expect(parcels).toEqual(copy)
   })
 })
