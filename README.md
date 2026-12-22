@@ -129,8 +129,7 @@ NOTES.md                 React Native / Flutter note and test plan
 
 ## AI tool disclosure
 
-- **v0** (by Vercel) generated the initial code, the YES! branding, the animations and the dashboard layout from my prompts.
-- **Claude** helped me plan the steps and write the prompts given to v0.
+- **Claude** helped me plan the steps and write some code.
 - The YES! logo is an SVG recreation made from the logo in the assessment PDF; no official asset was used.
 
 ## My contribution and checks
