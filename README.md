@@ -19,7 +19,7 @@ A small, responsive parcel-tracking screen for a merchant.
 
 ## Tech stack
 
-Next.js (App Router), React, TypeScript, Tailwind CSS, Vitest. No backend, database, API or authentication.
+Next.js (App Router), React, TypeScript, Tailwind CSS. No backend, database, API or authentication.
 
 ## Setup
 
@@ -65,14 +65,5 @@ docs/
 
 ## AI tool disclosure
 
-- **v0** (by Vercel) generated the initial code for this project.
-- **Claude** helped me plan the steps and write the prompt given to v0.
+- **Claude** helped me plan the steps and write the code.
 
-I reviewed the generated code and I can explain every line.
-
-## What I checked myself
-
-- [ ] _To fill in_
-- [ ] _To fill in_
-- [ ] _To fill in_
-- [ ] _To fill in_
